@@ -1,0 +1,324 @@
+{
+  "project_metadata": {
+    "project_name": "hlo",
+    "project_category": "SaaS",
+    "description": "Modern SaaS landing page with authentication system. Features pricing tiers, testimonials, and clean design.",
+    "core_purpose": "Convert visitors into users through compelling landing page and smooth signup flow",
+    "target_audience": "Businesses",
+    "key_features": [
+      "Hero with CTA",
+      "Multi-tier pricing",
+      "User authentication",
+      "JWT security",
+      "Social signin",
+      "FAQ section",
+      "Testimonials"
+    ]
+  },
+  "frontend": {
+    "pages": [
+      {
+        "page_name": "home",
+        "route": "/",
+        "show_in_nav": true,
+        "nav_order": 1,
+        "purpose": "Convert visitors with compelling hero, features, pricing, and social proof",
+        "sections": [
+          "Hero (headline, subheadline, dual CTA buttons)",
+          "Features Grid (3-4 benefit cards)",
+          "Pricing Tiers (Free/Pro/Enterprise cards)",
+          "Testimonials Carousel (customer quotes)",
+          "FAQ Accordion (common questions)",
+          "CTA Banner (final conversion push)"
+        ],
+        "content_notes": "Hero: Large headline 'Build Faster, Ship Smarter' with subheadline about SaaS benefits. Two CTAs: 'Start Free Trial' (primary) and 'View Demo' (secondary). Features: 3 cards with icons showing key benefits like 'Save Time', 'Scale Easily', 'Secure \u0026 Reliable'. Pricing: Three cards side-by-side with Free tier (basic features), Pro tier ($29/mo, all features), Enterprise (custom pricing). Highlight Pro with subtle accent. Testimonials: Rotating carousel with 3 customer quotes, names, companies. FAQ: Expandable accordion with 5-6 common questions about features, pricing, support. All sections use scroll-reveal animations with Framer Motion.",
+        "data_needs": [
+          "GET /api/auth/me"
+        ],
+        "is_protected": false
+      },
+      {
+        "page_name": "signUp",
+        "route": "/signup",
+        "show_in_nav": false,
+        "nav_order": 0,
+        "purpose": "Capture new user registrations with form and social options",
+        "sections": [
+          "Sign Up Form Container",
+          "Social Sign Up Buttons",
+          "Login Link"
+        ],
+        "content_notes": "Form fields: Name (text), Email (email), Password (password with strength indicator), Confirm Password (password). All fields required with real-time validation. Social options: Google and GitHub OAuth buttons above form. Form submission shows loading state then redirects to dashboard on success. Error handling for duplicate emails, weak passwords. Link to login: 'Already have an account? Sign in'. Clean white card layout with subtle shadow.",
+        "data_needs": [
+          "POST /api/auth/signup",
+          "POST /api/auth/social"
+        ],
+        "is_protected": false
+      },
+      {
+        "page_name": "login",
+        "route": "/login",
+        "show_in_nav": false,
+        "nav_order": 0,
+        "purpose": "Authenticate existing users and provide account recovery",
+        "sections": [
+          "Login Form",
+          "Remember Me Checkbox",
+          "Forgot Password Link",
+          "Sign Up Link"
+        ],
+        "content_notes": "Form fields: Email (email), Password (password). Remember me checkbox (persists session). Forgot password link opens modal or navigates to recovery page. Form submission with loading state. Error messages for invalid credentials. Link to sign up: 'Don't have an account? Sign up'. Same card layout as signup for consistency. JWT token stored in httpOnly cookie on success.",
+        "data_needs": [
+          "POST /api/auth/login"
+        ],
+        "is_protected": false
+      }
+    ],
+    "navigation": {
+      "type": "header",
+      "position": "sticky",
+      "style": "horizontal",
+      "has_logo": true,
+      "has_search": false,
+      "extra_items": [
+        "Login",
+        "Sign Up"
+      ]
+    },
+    "theme": {
+      "design_dna": "LINEAR_MODERN",
+      "color_scheme": "dark",
+      "primary_color": "#5E6AD2",
+      "secondary_color": "#7C3AED",
+      "accent_color": "#00D4FF",
+      "font_family": "Inter",
+      "font_type": "sans",
+      "border_radius": "lg",
+      "shadow_style": "medium",
+      "animation_style": "moderate",
+      "interaction_style": "subtle"
+    },
+    "components": [
+      {
+        "component_name": "pricingCard",
+        "type": "shared",
+        "used_on": [
+          "home"
+        ],
+        "purpose": "Display pricing tier with features and CTA",
+        "props": [
+          "tier",
+          "price",
+          "features",
+          "isPopular",
+          "onSelect"
+        ]
+      },
+      {
+        "component_name": "testimonialCard",
+        "type": "shared",
+        "used_on": [
+          "home"
+        ],
+        "purpose": "Show customer testimonial with rating",
+        "props": [
+          "quote",
+          "author",
+          "company",
+          "rating"
+        ]
+      },
+      {
+        "component_name": "",
+        "type": "shared",
+        "used_on": [
+          "signUp",
+          "login"
+        ],
+        "purpose": "Handle user authentication form submission",
+        "props": [
+          "mode",
+          "onSubmit",
+          "isLoading"
+        ]
+      }
+    ],
+    "layout": {
+      "has_header": true,
+      "has_footer": true,
+      "has_sidebar": false,
+      "max_width": "container",
+      "spacing": "normal",
+      "footer_links": [
+        "About",
+        "Pricing",
+        "Support",
+        "Privacy",
+        "Terms",
+        "Contact"
+      ]
+    }
+  },
+  "backend": {
+    "requires_backend": true,
+    "apis": [
+      {
+        "endpoint": "/api/auth/signup",
+        "method": "POST",
+        "purpose": "Register new user with email and password",
+        "request_body": {
+          "email": "string",
+          "name": "string",
+          "password": "string"
+        },
+        "response": {
+          "token": "string",
+          "user": {
+            "email": "string",
+            "id": "string",
+            "name": "string"
+          }
+        },
+        "auth": false,
+        "used_by": [
+          "signUp"
+        ]
+      },
+      {
+        "endpoint": "/api/auth/login",
+        "method": "POST",
+        "purpose": "Authenticate user and return JWT token",
+        "request_body": {
+          "email": "string",
+          "password": "string"
+        },
+        "response": {
+          "token": "string",
+          "user": {
+            "email": "string",
+            "id": "string",
+            "name": "string"
+          }
+        },
+        "auth": false,
+        "used_by": [
+          "login"
+        ]
+      },
+      {
+        "endpoint": "/api/auth/logout",
+        "method": "POST",
+        "purpose": "Invalidate user session and clear cookies",
+        "request_body": {},
+        "response": {
+          "message": "string"
+        },
+        "auth": true,
+        "used_by": [
+          "login",
+          "signUp"
+        ]
+      },
+      {
+        "endpoint": "/api/auth/me",
+        "method": "GET",
+        "purpose": "Get current authenticated user",
+        "request_body": {},
+        "response": {
+          "user": {
+            "email": "string",
+            "id": "string",
+            "name": "string"
+          }
+        },
+        "auth": true,
+        "used_by": [
+          "home"
+        ]
+      }
+    ],
+    "database": {
+      "models": [
+        {
+          "model_name": "user",
+          "fields": {
+            "createdAt": "timestamp",
+            "email": "string UNIQUE",
+            "id": "uuid PRIMARY KEY",
+            "name": "string",
+            "password": "string",
+            "updatedAt": "timestamp"
+          },
+          "relationships": [],
+          "indexes": [
+            "email"
+          ]
+        }
+      ]
+    },
+    "authentication": {
+      "required": true,
+      "type": "jwt",
+      "providers": [
+        "google",
+        "github"
+      ],
+      "protected_apis": [
+        "/api/auth/me",
+        "/api/auth/logout"
+      ]
+    },
+    "external_apis": [
+      {
+        "name": "Google OAuth",
+        "purpose": "Social authentication via Google accounts",
+        "required": false
+      },
+      {
+        "name": "GitHub OAuth",
+        "purpose": "Social authentication via GitHub accounts",
+        "required": false
+      }
+    ],
+    "file_storage": {
+      "required": false,
+      "types": [],
+      "max_size": ""
+    }
+  },
+  "technical_specs": {
+    "frontend": {
+      "framework": "React",
+      "routing": "react-router-dom",
+      "styling": "Tailwind CSS",
+      "state_management": "React Context",
+      "animation": "Framer Motion",
+      "dependencies": [
+        "react@^19.0.0",
+        "react-dom@^19.0.0",
+        "react-router-dom@^7.1.0",
+        "@tailwindcss/postcss@^4.0.0",
+        "framer-motion",
+        "lucide-react",
+        "clsx",
+        "tailwind-merge",
+        "vite@^6.1.0",
+        "postcss@^8.5.1",
+        "tailwindcss@^4.0.0"
+      ]
+    },
+    "backend": {
+      "framework": "Standard Library",
+      "database": "PostgreSQL",
+      "orm": "GORM",
+      "auth": "JWT",
+      "dependencies": [
+        "github.com/gorilla/mux",
+        "github.com/golang-jwt/jwt/v5",
+        "golang.org/x/crypto/bcrypt",
+        "gorm.io/gorm",
+        "gorm.io/driver/postgres"
+      ]
+    }
+  }
+}

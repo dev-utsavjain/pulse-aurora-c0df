@@ -1,0 +1,151 @@
+{
+  "version": "1.0",
+  "generated_at": "2026-02-25T12:41:04.717248325Z",
+  "total_tasks": 12,
+  "completed_tasks": 1,
+  "failed_tasks": 0,
+  "status": "in_progress",
+  "tasks": [
+    {
+      "id": "task_001",
+      "category": "database",
+      "type": "model",
+      "title": "User model with GORM",
+      "description": "Define the User model using GORM for PostgreSQL. Fields: id (uuid PK), email (string unique), name (string), password (string), createdAt (timestamp), updatedAt (timestamp). Add index on email. Include JSON tags for API responses.",
+      "status": "pending",
+      "dependencies": [],
+      "file_path": "backend/models/user.go"
+    },
+    {
+      "id": "task_002",
+      "category": "backend",
+      "type": "api",
+      "title": "POST /api/auth/signup",
+      "description": "Register new user. Accept JSON {email, name, password}. Hash password with bcrypt (cost 10). Generate UUID for id. Store in DB. Return JWT token and user object {id, email, name}. Handle duplicate email error with 409 status. No auth required.",
+      "status": "pending",
+      "dependencies": [
+        "task_001"
+      ],
+      "file_path": "backend/routes/authSignup.go"
+    },
+    {
+      "id": "task_003",
+      "category": "backend",
+      "type": "api",
+      "title": "POST /api/auth/login",
+      "description": "Authenticate user. Accept JSON {email, password}. Verify email exists and password hash matches. Return JWT token and user object {id, email, name}. Set httpOnly cookie with token. Handle invalid credentials with 401 status. No auth required.",
+      "status": "pending",
+      "dependencies": [
+        "task_001"
+      ],
+      "file_path": "backend/routes/authLogin.go"
+    },
+    {
+      "id": "task_004",
+      "category": "backend",
+      "type": "api",
+      "title": "POST /api/auth/logout",
+      "description": "Invalidate session. Clear httpOnly cookie containing JWT. Return JSON {message: 'Logged out'}. Requires valid JWT.",
+      "status": "pending",
+      "dependencies": [
+        "task_001"
+      ],
+      "file_path": "backend/routes/authLogout.go"
+    },
+    {
+      "id": "task_005",
+      "category": "backend",
+      "type": "api",
+      "title": "GET /api/auth/me",
+      "description": "Return current authenticated user. Extract user from JWT middleware. Return JSON {user: {id, email, name}}. Requires valid JWT.",
+      "status": "pending",
+      "dependencies": [
+        "task_001"
+      ],
+      "file_path": "backend/routes/authMe.go"
+    },
+    {
+      "id": "task_006",
+      "category": "frontend",
+      "type": "component",
+      "title": "PricingCard component",
+      "description": "Reusable card for pricing tiers. Props: tier (string), price (string), features (array of strings), isPopular (bool), onSelect (func). Display tier name, price, feature list with check icons. Highlight popular tier with primary color border. CTA button triggers onSelect. Use Tailwind with lg border radius and medium shadow. Animate with Framer Motion on hover.",
+      "status": "pending",
+      "dependencies": [],
+      "file_path": "frontend/src/components/pricingCard.jsx"
+    },
+    {
+      "id": "task_007",
+      "category": "frontend",
+      "type": "component",
+      "title": "TestimonialCard component",
+      "description": "Display customer testimonial. Props: quote (string), author (string), company (string), rating (number). Show 5-star rating with accent color (#00D4FF), quote in italics, author and company below. Use card layout with medium shadow. Include subtle fade-in animation.",
+      "status": "pending",
+      "dependencies": [],
+      "file_path": "frontend/src/components/testimonialCard.jsx"
+    },
+    {
+      "id": "task_008",
+      "category": "frontend",
+      "type": "component",
+      "title": "AuthForm component",
+      "description": "Shared form for login/signup. Props: mode ('login'|'signup'), onSubmit (func), isLoading (bool). Dynamic fields: email, password, name (signup only), confirmPassword (signup only). Real-time validation with inline errors. Include social buttons for Google/GitHub. Submit button shows loading spinner. Use same card styling as pages.",
+      "status": "pending",
+      "dependencies": [],
+      "file_path": "frontend/src/components/authForm.jsx"
+    },
+    {
+      "id": "task_009",
+      "category": "frontend",
+      "type": "page",
+      "title": "Home page",
+      "description": "Landing page at '/'. Sections: Hero with headline 'Build Faster, Ship Smarter', subheadline, two CTAs (Start Free Trial, View Demo); Features grid with 3 cards (Save Time, Scale Easily, Secure \u0026 Reliable); Pricing section using PricingCard component for Free/Pro/Enterprise; Testimonials carousel with 3 TestimonialCard components; FAQ accordion with 5-6 items; final CTA banner. Use Framer Motion for scroll reveals. Fetch GET /api/auth/me to show auth state in header. Dark theme with primary #5E6AD2.",
+      "status": "pending",
+      "dependencies": [
+        "task_006",
+        "task_007"
+      ],
+      "file_path": "frontend/src/pages/home.jsx"
+    },
+    {
+      "id": "task_010",
+      "category": "frontend",
+      "type": "page",
+      "title": "SignUp page",
+      "description": "Sign up route at '/signup'. White card container with shadow. Use AuthForm component in 'signup' mode. On submit call POST /api/auth/signup with {name, email, password}. Show loading state. On success store JWT in httpOnly cookie (via backend) and redirect to '/dashboard' (assume route exists). Show error messages for duplicate email or weak password. Include link to '/login'.",
+      "status": "pending",
+      "dependencies": [
+        "task_008"
+      ],
+      "file_path": "frontend/src/pages/signUp.jsx"
+    },
+    {
+      "id": "task_011",
+      "category": "frontend",
+      "type": "page",
+      "title": "Login page",
+      "description": "Login route at '/login'. Same card styling as signup. Use AuthForm component in 'login' mode. On submit call POST /api/auth/login with {email, password}. Show loading state. On success store JWT in httpOnly cookie and redirect to '/dashboard'. Show error for invalid credentials. Include 'Remember me' checkbox and 'Forgot password?' link. Link to '/signup'.",
+      "status": "pending",
+      "dependencies": [
+        "task_008"
+      ],
+      "file_path": "frontend/src/pages/login.jsx"
+    },
+    {
+      "id": "task_012",
+      "category": "frontend",
+      "type": "page",
+      "title": "App.jsx root component",
+      "description": "Main React entry point. Define routes: '/' -\u003e Home, '/signup' -\u003e SignUp, '/login' -\u003e Login. Include sticky header with logo, nav links (Home), and right-side Login/SignUp buttons. Header shows user email when authenticated (via GET /api/auth/me). Dark theme with Inter font, primary #5E6AD2, secondary #7C3AED, accent #00D4FF. Wrap in React Context for auth state. Use Tailwind and Framer Motion globally.",
+      "status": "completed",
+      "dependencies": [
+        "task_009",
+        "task_010",
+        "task_011"
+      ],
+      "file_path": "frontend/src/App.jsx",
+      "started_at": "2026-02-25T12:43:41.353982558Z",
+      "completed_at": "2026-02-25T12:43:45.96393915Z"
+    }
+  ]
+}
